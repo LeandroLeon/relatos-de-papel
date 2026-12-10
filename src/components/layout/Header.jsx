@@ -1,4 +1,6 @@
 // Responsable: P1
+import './Header.css'
+
 export default function Header() {
-  return <div>Header</div>
+  return <header className="site-header">Header</header>
 }

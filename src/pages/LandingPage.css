@@ -1,0 +1,28 @@
+/* Responsable: P1 */
+.landing-page {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4, 16px);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-6, 32px) var(--space-4, 16px);
+  text-align: center;
+  color: var(--color-text, #2b2621);
+}
+
+.landing-page-title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.landing-page-text {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}

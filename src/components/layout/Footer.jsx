@@ -1,4 +1,6 @@
 // Responsable: P1
+import './Footer.css'
+
 export default function Footer() {
-  return <div>Footer</div>
+  return <footer className="site-footer">Footer</footer>
 }

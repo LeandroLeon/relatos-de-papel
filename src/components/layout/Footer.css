@@ -1,0 +1,8 @@
+/* Responsable: P1 */
+.site-footer {
+  padding: var(--space-5, 24px);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text, #2b2621);
+  border-top: 1px solid var(--color-primary, #8b4a2b);
+}
