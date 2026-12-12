@@ -4,7 +4,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import './LandingPage.css'
 
 export default function LandingPage() {
-  useDocumentTitle('Bienvenida')
+  useDocumentTitle('Landing')
 
   return (
     <section className="landing-page">

@@ -1,0 +1,81 @@
+/* Responsable: P1 */
+.not-found-page {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3, 12px);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-6, 32px) var(--space-4, 16px);
+  text-align: center;
+  color: var(--color-text, #2b2621);
+}
+
+/* Número grande y suave detrás del título */
+.not-found-page-code {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(5rem, 20vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary, #8b4a2b);
+  opacity: 0.25;
+  letter-spacing: 0.05em;
+}
+
+.not-found-page-title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.not-found-page-text {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Botón de vuelta al inicio, igual que el principal de la landing */
+.not-found-page-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-4, 16px);
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a65a34, var(--color-primary, #8b4a2b));
+  color: var(--color-bg, #fbf7f0);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(139, 74, 43, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Flecha hacia atrás que se mueve al pasar por encima */
+.not-found-page-button::before {
+  content: '←';
+  transition: transform 0.2s;
+}
+
+.not-found-page-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(139, 74, 43, 0.45);
+}
+
+.not-found-page-button:hover::before {
+  transform: translateX(-4px);
+}
+
+.not-found-page-button:active {
+  transform: translateY(0);
+}
+
+.not-found-page-button:focus-visible {
+  outline: 3px solid var(--color-primary, #8b4a2b);
+  outline-offset: 3px;
+}
