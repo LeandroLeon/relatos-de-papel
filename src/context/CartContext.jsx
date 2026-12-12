@@ -27,7 +27,32 @@ export function CartProvider({ children }) {
       return [...currentItems, { book, quantity: 1 }]
     })
   }
+  // Quita un libro del carrito (entero, con todas sus unidades)
+  function removeFromCart(bookId) {
+    setItems((currentItems) =>
+        // Lista nueva con todos los libros menos el que tiene ese id
+        currentItems.filter((item) => item.book.id !== bookId)
+    )
+  }
+  // Quita una unidad de un libro; si era la última, quita la línea
+  function decreaseQuantity(bookId) {
+    setItems((currentItems) =>
+        currentItems
+            // Primero restamos 1 a la cantidad de ese libro
+            .map((item) =>
+                item.book.id === bookId
+                    ? { ...item, quantity: item.quantity - 1 }
+                    : item
+            )
+            // Después quitamos las líneas que se hayan quedado a 0
+            .filter((item) => item.quantity > 0)
+    )
+  }
 
+  // Vacía el carrito (se usa después del pago en el checkout)
+  function clearCart() {
+    setItems([])
+  }
   // De momento, el resto sigue siendo provisional (pasos siguientes)
   // Número total de libros (sumando cantidades): 2 del libro 1 + 1 del libro 2 = 3
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
@@ -40,8 +65,9 @@ export function CartProvider({ children }) {
   const value = {
     items,
     addToCart,
-    removeFromCart: () => {},
-    clearCart: () => {},
+    removeFromCart,
+    decreaseQuantity,
+    clearCart,
     totalItems,
     totalPrice,
     isOpen: false,

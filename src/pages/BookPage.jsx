@@ -5,7 +5,7 @@ import { books } from '../data/books.js'
 
 export default function BookPage() {
     // Leemos del carrito lo que vamos a probar
-    const { items, addToCart, totalItems, totalPrice } = useCart()
+    const { items, addToCart, removeFromCart, decreaseQuantity, clearCart, totalItems, totalPrice } = useCart()
 
     return (
         <div>
@@ -16,13 +16,18 @@ export default function BookPage() {
                 {/* Una línea por cada libro del carrito, con su cantidad */}
                 {items.map((item) => (
                     <li key={item.book.id}>
-                        {item.book.title} × {item.quantity}
+                        {item.book.title}{' '}
+                        <button onClick={() => decreaseQuantity(item.book.id)}>−</button>
+                        {' '}{item.quantity}{' '}
+                        <button onClick={() => addToCart(item.book)}>+</button>{' '}
+                        <button onClick={() => removeFromCart(item.book.id)}>Quitar</button>
                     </li>
                 ))}
             </ul>
             <p>Total de libros: {totalItems}</p>
             {/* toFixed(2) muestra siempre dos decimales */}
             <p>Total: {totalPrice.toFixed(2)} €</p>
+            <button onClick={clearCart}>Vaciar carrito</button>
         </div>
     )
 }
