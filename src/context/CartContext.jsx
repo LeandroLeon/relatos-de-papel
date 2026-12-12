@@ -29,13 +29,21 @@ export function CartProvider({ children }) {
   }
 
   // De momento, el resto sigue siendo provisional (pasos siguientes)
+  // Número total de libros (sumando cantidades): 2 del libro 1 + 1 del libro 2 = 3
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
+
+  // Precio total: suma de precio × cantidad de cada libro
+  const totalPrice = items.reduce(
+      (sum, item) => sum + item.book.price * item.quantity,
+      0
+  )
   const value = {
     items,
     addToCart,
     removeFromCart: () => {},
     clearCart: () => {},
-    totalItems: 0,
-    totalPrice: 0,
+    totalItems,
+    totalPrice,
     isOpen: false,
     toggleCart: () => {},
   }
