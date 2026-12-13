@@ -1,5 +1,5 @@
 /* Responsable: P1 */
-.landing-page {
+.page {
   min-height: 70vh;
   display: flex;
   flex-direction: column;
@@ -13,21 +13,21 @@
   color: var(--color-text, #2b2621);
 }
 
-.landing-page-title {
+.title {
   margin: 0;
   font-family: var(--font-heading, Georgia, serif);
   font-size: clamp(2.5rem, 8vw, 4.5rem);
   line-height: 1.1;
 }
 
-.landing-page-text {
+.text {
   margin: 0;
   max-width: 48ch;
   font-size: 1.125rem;
   line-height: 1.6;
 }
 
-.landing-page-actions {
+.actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -35,7 +35,7 @@
   margin-top: var(--space-4, 16px);
 }
 
-.landing-page-button {
+.button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -47,47 +47,47 @@
   transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s;
 }
 
-.landing-page-button:hover {
+.button:hover {
   transform: translateY(-2px);
 }
 
-.landing-page-button:active {
+.button:active {
   transform: translateY(0);
 }
 
-.landing-page-button:focus-visible {
+.button:focus-visible {
   outline: 3px solid var(--color-primary, #8b4a2b);
   outline-offset: 3px;
 }
 
 /* Principal: degradado con sombra y flecha que avanza al pasar por encima */
-.landing-page-button--primary {
+.buttonPrimary {
   border: none;
   background: linear-gradient(135deg, #a65a34, var(--color-primary, #8b4a2b));
   color: var(--color-bg, #fbf7f0);
   box-shadow: 0 6px 16px rgba(139, 74, 43, 0.35);
 }
 
-.landing-page-button--primary::after {
+.buttonPrimary::after {
   content: '→';
   transition: transform 0.2s;
 }
 
-.landing-page-button--primary:hover {
+.buttonPrimary:hover {
   box-shadow: 0 10px 22px rgba(139, 74, 43, 0.45);
 }
 
-.landing-page-button--primary:hover::after {
+.buttonPrimary:hover::after {
   transform: translateX(4px);
 }
 
 /* Secundario: contorno que se rellena suavemente */
-.landing-page-button--secondary {
+.buttonSecondary {
   border: 2px solid var(--color-primary, #8b4a2b);
   background-color: transparent;
   color: var(--color-primary, #8b4a2b);
 }
 
-.landing-page-button--secondary:hover {
+.buttonSecondary:hover {
   background-color: rgba(139, 74, 43, 0.1);
 }

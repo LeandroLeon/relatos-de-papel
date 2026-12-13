@@ -1,7 +1,7 @@
 // Responsable: P1
 import { Link } from 'react-router-dom'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
-import './LandingPage.css'
+import styles from './LandingPage.module.css'
 import {useAuth} from "../hooks/useAuth.js";
 
 export default function LandingPage() {
@@ -10,21 +10,21 @@ export default function LandingPage() {
     const { isAuthenticated } = useAuth()
 
   return (
-    <section className="landing-page">
-      <h1 className="landing-page-title">Relatos de Papel</h1>
-      <p className="landing-page-text">
+    <section className={styles.page}>
+      <h1 className={styles.title}>Relatos de Papel</h1>
+      <p className={styles.text}>
         Tu tienda de siempre ahora mas cerca.
       </p>
-      <div className="landing-page-actions">
-        <Link to="/libros" className="landing-page-button landing-page-button--primary">
+      <div className={styles.actions}>
+        <Link to="/libros" className={`${styles.button} ${styles.buttonPrimary}`}>
           Ver catálogo
         </Link>
           {isAuthenticated ? (
-              <Link to="/perfil" className="landing-page-button landing-page-button--secondary">
+              <Link to="/perfil" className={`${styles.button} ${styles.buttonSecondary}`}>
                   Tu perfil
               </Link>
           ) : (
-              <Link to="/login" className="landing-page-button landing-page-button--secondary">
+              <Link to="/login" className={`${styles.button} ${styles.buttonSecondary}`}>
                   Iniciar sesión
               </Link>
           )}

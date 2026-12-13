@@ -1,0 +1,180 @@
+/* Responsable: P1 */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4, 16px);
+  padding: var(--space-3, 12px) var(--space-5, 24px);
+  background-color: var(--color-header-bg, rgba(251, 247, 240, 0.92));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(139, 74, 43, 0.25);
+  box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-primary, #8b4a2b);
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+/* Botones de sesión: discretos, con el mismo aspecto que los enlaces del menú */
+.button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+button.button {
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: rgba(139, 74, 43, 0.1);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary, #8b4a2b);
+  outline-offset: 2px;
+}
+
+/* Nombre del usuario con la sesión iniciada: solo texto, el perfil se abre desde «Perfil» */
+.userName {
+  padding: 6px 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-primary, #8b4a2b);
+}
+
+/* Principal (Iniciar sesión): texto en el color de la marca */
+.buttonSolid {
+  color: var(--color-primary, #8b4a2b);
+}
+
+/* Secundario (Cerrar sesión): texto normal, como los enlaces del menú */
+.buttonOutline {
+  color: var(--color-text, #2b2118);
+}
+
+/* Menú: navegación + botones de sesión */
+.menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4, 16px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+}
+
+.link {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text, #2b2118);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.link:hover {
+  background-color: rgba(139, 74, 43, 0.1);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-primary, #8b4a2b);
+  outline-offset: 2px;
+}
+
+/* Enlace de la página actual (NavLink activo) */
+.linkActive {
+  color: var(--color-primary, #8b4a2b);
+  background-color: rgba(139, 74, 43, 0.12);
+}
+
+/* Botón hamburguesa: solo se ve en móvil */
+.menuToggle {
+  display: none;
+  padding: 4px 10px;
+  border: 1px solid var(--color-primary, #8b4a2b);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary, #8b4a2b);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menuToggle:focus-visible {
+  outline: 2px solid var(--color-primary, #8b4a2b);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .menuToggle {
+    display: inline-block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-3, 12px) var(--space-4, 16px);
+    background-color: var(--color-bg, #fbf7f0);
+    border-bottom: 1px solid rgba(139, 74, 43, 0.25);
+    box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
+  }
+
+  .menuOpen {
+    display: flex;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: var(--space-3, 12px) var(--space-4, 16px);
+  }
+
+  .brand {
+    font-size: 1.2rem;
+  }
+}
