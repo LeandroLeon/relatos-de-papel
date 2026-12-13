@@ -1,5 +1,6 @@
 // Responsable: P4
 import { createContext, useState } from 'react'
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const CartContext = createContext(null)
@@ -7,7 +8,9 @@ export const CartContext = createContext(null)
 export function CartProvider({ children }) {
   // Memoria del carrito: empieza como una lista vacía.
   // items = la lista actual; setItems = la única forma de cambiarla.
-  const [items, setItems] = useState([])
+
+  // Memoria del carrito, guardada en el navegador para que sobreviva a una recarga
+  const [items, setItems] = useLocalStorage('relatos-de-papel-carrito', [])
   // ¿Está abierto el panel del carrito? Empieza cerrado.
   const [isOpen, setIsOpen] = useState(false)
 
