@@ -8,6 +8,8 @@ export function CartProvider({ children }) {
   // Memoria del carrito: empieza como una lista vacía.
   // items = la lista actual; setItems = la única forma de cambiarla.
   const [items, setItems] = useState([])
+  // ¿Está abierto el panel del carrito? Empieza cerrado.
+  const [isOpen, setIsOpen] = useState(false)
 
   function addToCart(book) {
     setItems((currentItems) => {
@@ -21,11 +23,14 @@ export function CartProvider({ children }) {
                 ? { ...item, quantity: item.quantity + 1 }
                 : item
         )
+
       }
 
       // No: lista nueva = lo que había + este libro con cantidad 1
       return [...currentItems, { book, quantity: 1 }]
     })
+    // Abrimos el panel para que el usuario vea que se ha añadido
+    setIsOpen(true)
   }
   // Quita un libro del carrito (entero, con todas sus unidades)
   function removeFromCart(bookId) {
@@ -53,6 +58,11 @@ export function CartProvider({ children }) {
   function clearCart() {
     setItems([])
   }
+  // Abre el panel si está cerrado y lo cierra si está abierto
+  function toggleCart() {
+    setIsOpen((currentlyOpen) => !currentlyOpen)
+  }
+
   // De momento, el resto sigue siendo provisional (pasos siguientes)
   // Número total de libros (sumando cantidades): 2 del libro 1 + 1 del libro 2 = 3
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
@@ -70,8 +80,8 @@ export function CartProvider({ children }) {
     clearCart,
     totalItems,
     totalPrice,
-    isOpen: false,
-    toggleCart: () => {},
+    isOpen,
+    toggleCart,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

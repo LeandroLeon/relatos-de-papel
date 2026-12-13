@@ -5,7 +5,7 @@ import { books } from '../data/books.js'
 
 export default function BookPage() {
     // Leemos del carrito lo que vamos a probar
-    const { items, addToCart, removeFromCart, decreaseQuantity, clearCart, totalItems, totalPrice } = useCart()
+    const { items, addToCart, removeFromCart, decreaseQuantity, clearCart, totalItems, totalPrice, isOpen, toggleCart, } = useCart()
 
     return (
         <div>
@@ -28,6 +28,9 @@ export default function BookPage() {
             {/* toFixed(2) muestra siempre dos decimales */}
             <p>Total: {totalPrice.toFixed(2)} €</p>
             <button onClick={clearCart}>Vaciar carrito</button>
+            {/* Prueba temporal del panel */}
+            <p>Panel: {isOpen ? 'abierto' : 'cerrado'}</p>
+            <button onClick={toggleCart}>Abrir / cerrar panel</button>
         </div>
     )
 }
