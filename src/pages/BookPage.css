@@ -1,0 +1,13 @@
+/* Responsable: P4 */
+/* TODO (P4) estilos-globales: revisar estos valores cuando haya variables.css */
+
+.book-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--space-5, 24px) var(--space-4, 16px);
+}
+
+.book-page__message {
+    padding: var(--space-6, 32px) var(--space-4, 16px);
+    text-align: center;
+}
