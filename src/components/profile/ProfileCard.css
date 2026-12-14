@@ -1,0 +1,14 @@
+/* Responsable: P2 · Estilos mínimos: se unificarán más adelante */
+.profile-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.profile-card__avatar {
+  border-radius: 50%;
+}
+
+.profile-card__data dd {
+  margin: 0 0 8px;
+}
