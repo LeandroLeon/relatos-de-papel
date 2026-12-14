@@ -1,4 +1,9 @@
 // Responsable: P1
+import styles from './Footer.module.css'
+
 export default function Footer() {
-  return <div>Footer</div>
+  return (
+      <footer className={styles.footer}>
+        <p>Relatos de Papel S.A. Todos los derechos reservados.</p>
+      </footer>)
 }
