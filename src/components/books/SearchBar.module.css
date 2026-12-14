@@ -1,0 +1,35 @@
+/* Responsable: P3 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  width: 100%;
+  max-width: 560px;
+}
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text, #2b2621);
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-3, 12px) var(--space-5, 24px);
+  border: 1px solid var(--color-primary, #8b4a2b);
+  border-radius: 999px;
+  background-color: #fff;
+  font: inherit;
+  color: var(--color-text, #2b2621);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted, #6b625a);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--color-primary, #8b4a2b);
+  outline-offset: 2px;
+}
