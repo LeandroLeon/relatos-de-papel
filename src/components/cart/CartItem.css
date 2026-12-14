@@ -1,0 +1,76 @@
+/* Responsable: P4 */
+/* TODO (P4) estilos-globales: revisar estos valores cuando haya variables.css */
+
+.cart-item {
+    --cart-item-primary: var(--color-primary, #8b4a2b);
+    --cart-item-border: var(--color-border, #e3dccf);
+    --cart-item-muted: var(--color-text-muted, #6b625a);
+}
+
+/* Portada pequeña, datos en medio y subtotal a la derecha */
+.cart-item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: var(--space-3, 12px);
+    align-items: start;
+    padding: var(--space-3, 12px) 0;
+    border-bottom: 1px solid var(--cart-item-border);
+}
+
+.cart-item__cover {
+    width: 56px;
+    border-radius: 4px;
+}
+
+.cart-item__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2, 8px);
+}
+
+.cart-item__title {
+    margin: 0;
+    font-weight: bold;
+}
+
+.cart-item__price {
+    margin: 0;
+    color: var(--cart-item-muted);
+    font-size: 0.9rem;
+}
+
+.cart-item__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 8px);
+}
+
+.cart-item__button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--cart-item-primary);
+    border-radius: 50%;
+    background: none;
+    color: var(--cart-item-primary);
+    cursor: pointer;
+}
+
+.cart-item__quantity {
+    min-width: 1.5em;
+    text-align: center;
+}
+
+.cart-item__remove {
+    margin-left: var(--space-2, 8px);
+    border: none;
+    background: none;
+    color: var(--cart-item-muted);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cart-item__subtotal {
+    margin: 0;
+    font-weight: bold;
+}

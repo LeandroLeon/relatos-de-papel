@@ -1,0 +1,85 @@
+/* Responsable: P4 */
+
+/* TODO (P4) estilos-globales: revisar estos valores cuando haya variables.css */
+
+/* Valores de la ficha: si se acuerdan variables globales, solo hay que cambiar estas líneas */
+.book-detail {
+    --book-detail-primary: var(--color-primary, #8b4a2b);
+    --book-detail-text: var(--color-text, #2b2621);
+    --book-detail-muted: var(--color-text-muted, #6b625a);
+    --book-detail-font-heading: var(--font-heading, Georgia, serif);
+    --book-detail-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
+    --book-detail-radius: var(--radius, 8px);
+}
+
+/* Estructura: portada a la izquierda, datos a la derecha */
+.book-detail {
+    display: grid;
+    grid-template-columns: minmax(180px, 300px) 1fr;
+    gap: var(--space-5, 24px);
+    align-items: start;
+    color: var(--book-detail-text);
+}
+
+.book-detail__cover {
+    width: 100%;
+    border-radius: var(--book-detail-radius);
+    box-shadow: var(--book-detail-shadow);
+}
+
+.book-detail__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3, 12px);
+}
+
+.book-detail__title {
+    margin: 0;
+    font-family: var(--book-detail-font-heading);
+    color: var(--book-detail-primary);
+}
+
+.book-detail__author {
+    margin: 0;
+    color: var(--book-detail-muted);
+    font-style: italic;
+}
+
+.book-detail__price {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.book-detail__synopsis {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Ficha técnica en dos columnas: nombre del dato y valor */
+.book-detail__data {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-2, 8px) var(--space-4, 16px);
+    margin: 0;
+}
+
+.book-detail__data dt {
+    font-weight: bold;
+}
+
+.book-detail__data dd {
+    margin: 0;
+}
+
+/* En pantallas estrechas, portada arriba y datos debajo */
+@media (max-width: 768px) {
+    .book-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .book-detail__cover {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+}
