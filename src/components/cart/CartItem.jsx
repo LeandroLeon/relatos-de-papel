@@ -9,6 +9,7 @@ export default function CartItem({ item }) {
   const { book, quantity } = item
 
   return (
+      book != null ?
       <li className="cart-item">
         <img className="cart-item__cover" src={book.cover} alt="" />
 
@@ -47,5 +48,7 @@ export default function CartItem({ item }) {
         {/* Subtotal de esta línea: precio × cantidad */}
         <p className="cart-item__subtotal">{(book.price * quantity).toFixed(2)} €</p>
       </li>
+          :
+      <h1>El item es null</h1>
   )
 }
