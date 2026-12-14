@@ -1,0 +1,11 @@
+/* Responsable: P2 · Estilos mínimos: se unificarán más adelante */
+.login-page {
+  max-width: 360px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.login-page__hint {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
