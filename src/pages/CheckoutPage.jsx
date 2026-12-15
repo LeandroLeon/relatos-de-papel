@@ -3,36 +3,36 @@ import {Link, useNavigate} from 'react-router-dom'
 import {useContext, useState} from "react";
 import CartItem from "../components/cart/CartItem.jsx";
 import {CartContext} from "../context/CartContext.jsx";
-
-
-const initialForm = {
-    fullName: '',
-    email: '',
-    phone: '',
-    address: '',
-    postalCode: '',
-    city: '',
-    province: '',
-    notes: '',
-}
+import {AuthContext} from "../context/AuthContext.jsx";
 
 function validate(form) {
     const errors = {}
-    if (!form.fullName.trim()) errors.fullName = 'Indica tu nombre completo'
+    if (!form.name.trim()) errors.name = 'Indica tu nombre completo'
     if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = 'Email no válido'
     if (!/^\d{9}$/.test(form.phone)) errors.phone = 'El teléfono debe tener 9 dígitos'
     if (!form.address.trim()) errors.address = 'Indica la dirección'
-    if (!/^\d{5}$/.test(form.postalCode)) errors.postalCode = 'El código postal debe tener 5 dígitos'
-    if (!form.city.trim()) errors.city = 'Indica la ciudad'
-    if (!form.province.trim()) errors.province = 'Indica la provincia'
     return errors
 }
 
 export default function CheckoutPage() {
     const { items, totalItems, totalPrice, clearCart } = useContext(CartContext)
-    const [form, setForm] = useState(initialForm)
     const [errors, setErrors] = useState({})
     const navigate = useNavigate()
+    const {user, addOrder} = useContext(AuthContext)
+
+    const initialForm = {
+        name: user.name ? user.name : '',
+        email: user.email ? user.email : '',
+        phone: '',
+        address: user.address ? user.address : '',
+    }
+
+    const [form, setForm] = useState(initialForm)
+
+    function getOrderFromCart() {
+        const cartItems = items.map(({book: {id, title, price}, quantity}) => ({id, title, price, quantity}))
+        return {items: cartItems, total: totalPrice,}
+    }
 
     function handleChange(e) {
         const { name, value } = e.target
@@ -48,12 +48,11 @@ export default function CheckoutPage() {
             setErrors(newErrors)
             return
         }
-        console.log("Carrito submit")
+        addOrder(getOrderFromCart())
         window.alert(`¡Pedido realizado! Total: ${totalPrice.toFixed(2)} €`)
         clearCart()
         navigate('/libros')
     }
-
 
     if (items.length === 0) {
         return (
@@ -79,8 +78,8 @@ export default function CheckoutPage() {
             <form className="checkout__form" onSubmit={handleSubmit} noValidate>
                 <h2>Datos de envío</h2>
 
-                <Field label="Nombre completo" name="fullName" value={form.fullName}
-                       onChange={handleChange} error={errors.fullName} autoComplete="name" />
+                <Field label="Nombre completo" name="name" value={form.name}
+                       onChange={handleChange} error={errors.name} autoComplete="name" />
                 <Field label="Email" name="email" type="email" value={form.email}
                        onChange={handleChange} error={errors.email} autoComplete="email" />
                 <Field label="Teléfono" name="phone" type="tel" value={form.phone}
@@ -88,14 +87,6 @@ export default function CheckoutPage() {
                 <Field label="Dirección" name="address" value={form.address}
                        onChange={handleChange} error={errors.address} autoComplete="street-address"
                        placeholder="Calle, número, piso..." />
-                <Field label="Código postal" name="postalCode" value={form.postalCode}
-                       onChange={handleChange} error={errors.postalCode} autoComplete="postal-code"
-                       inputMode="numeric" maxLength={5} />
-                <Field label="Ciudad" name="city" value={form.city}
-                       onChange={handleChange} error={errors.city} autoComplete="address-level2" />
-                <Field label="Provincia" name="province" value={form.province}
-                       onChange={handleChange} error={errors.province} autoComplete="address-level1" />
-
                 <label className="checkout__field">
                     Notas para el repartidor (opcional)
                     <textarea name="notes" value={form.notes} onChange={handleChange} rows={3} />
