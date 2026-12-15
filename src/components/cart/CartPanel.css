@@ -1,16 +1,11 @@
 /* Responsable: P4 */
-/* TODO (P4) estilos-globales: revisar estos valores cuando haya variables.css */
+/* Usa las variables globales (styles/variables.css) y el estilo de botones y totales del checkout */
 
-/* Valores del panel: si se acuerdan variables globales, solo hay que cambiar estas líneas */
+/* Valores propios que no están en variables.css (los mismos que usa el checkout) */
 .cart-panel {
-    --cart-panel-bg: var(--color-bg, #fbf7f0);
-    --cart-panel-text: var(--color-text, #2b2621);
-    --cart-panel-primary: var(--color-primary, #8b4a2b);
-    --cart-panel-border: var(--color-border, #e3dccf);
-    --cart-panel-font-heading: var(--font-heading, Georgia, serif);
-    --cart-panel-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
-    --cart-panel-width: 380px;
-    --cart-panel-speed: var(--transition, 0.3s);
+    --cart-panel-card: #fffdf9;
+    --cart-panel-primary-light: #a65a34;
+    --cart-panel-width: 400px;
 }
 
 /* Fondo oscuro: invisible y sin recibir clics mientras el panel está cerrado */
@@ -18,10 +13,10 @@
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(0, 0, 0, 0.4);
+    background-color: rgba(43, 38, 33, 0.45);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s;
+    transition: opacity var(--transition);
 }
 
 .cart-panel__overlay--visible {
@@ -39,15 +34,16 @@
     flex-direction: column;
     width: min(var(--cart-panel-width), 100vw);
     height: 100vh;
-    background: var(--cart-panel-bg);
-    color: var(--cart-panel-text);
-    box-shadow: var(--cart-panel-shadow);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     transform: translateX(100%);
-    transition: transform var(--cart-panel-speed) ease;
+    transition: transform var(--transition) ease;
 }
 
-/* Abierto: se desliza hasta dentro de la pantalla */
+/* Abierto: se desliza hasta dentro de la pantalla.
+   La sombra solo se pone abierto; si no, asomaría por el borde derecho */
 .cart-panel--open {
+    box-shadow: -10px 0 30px rgba(43, 38, 33, 0.15);
     transform: translateX(0);
 }
 
@@ -55,28 +51,38 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-4, 16px);
-    border-bottom: 1px solid var(--cart-panel-border);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .cart-panel__title {
     margin: 0;
-    font-family: var(--cart-panel-font-heading);
-    font-size: 1.25rem;
-    color: var(--cart-panel-primary);
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
 }
 
+/* Botón de cerrar: círculo con borde fino */
 .cart-panel__close {
-    border: none;
-    background: none;
-    font-size: 1.75rem;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background-color: var(--cart-panel-card);
+    color: var(--color-text);
+    font-size: 1.4rem;
     line-height: 1;
-    color: var(--cart-panel-text);
     cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.cart-panel__close:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
 }
 
 .cart-panel__empty {
-    padding: var(--space-5, 24px) var(--space-4, 16px);
+    margin: var(--space-6) var(--space-5);
+    color: var(--color-text-muted);
     text-align: center;
 }
 
@@ -84,34 +90,91 @@
 .cart-panel__list {
     flex: 1;
     margin: 0;
-    padding: 0 var(--space-4, 16px);
+    padding: 0 var(--space-5);
     overflow-y: auto;
     list-style: none;
 }
 
+.cart-panel__list .cart-item:last-child {
+    border-bottom: none;
+}
+
 .cart-panel__footer {
     margin-top: auto;
-    padding: var(--space-4, 16px);
-    border-top: 1px solid var(--cart-panel-border);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--cart-panel-card);
 }
 
+/* Total con el mismo aspecto que el total del checkout */
 .cart-panel__total {
-    margin: 0 0 var(--space-3, 12px);
-    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
 }
 
+.cart-panel__total strong {
+    font-weight: 700;
+}
+
+/* Botón "Ir al checkout": mismo estilo que el botón de pago del checkout */
 .cart-panel__checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
     width: 100%;
-    padding: var(--space-3, 12px);
-    border: 1px solid var(--cart-panel-primary);
-    border-radius: var(--radius, 8px);
-    background: var(--cart-panel-primary);
-    color: var(--cart-panel-bg);
-    font-size: 1rem;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--cart-panel-primary-light), var(--color-primary));
+    box-shadow: 0 6px 16px rgba(139, 74, 43, 0.35);
+    color: var(--color-bg);
+    font-size: 1.05rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cart-panel__checkout::after {
+    content: '→';
+    transition: transform 0.2s;
+}
+
+.cart-panel__checkout:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(139, 74, 43, 0.45);
+}
+
+.cart-panel__checkout:hover:not(:disabled)::after {
+    transform: translateX(4px);
+}
+
+.cart-panel__checkout:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.cart-panel__checkout:focus-visible,
+.cart-panel__close:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
 .cart-panel__checkout:disabled {
-    opacity: 0.5;
+    background: var(--color-border);
+    box-shadow: none;
+    color: var(--color-text-muted);
     cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-panel,
+    .cart-panel__overlay,
+    .cart-panel__checkout,
+    .cart-panel__checkout::after {
+        transition: none;
+    }
 }

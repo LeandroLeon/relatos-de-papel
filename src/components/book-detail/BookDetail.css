@@ -1,85 +1,99 @@
 /* Responsable: P4 */
+/* Usa las variables globales (styles/variables.css) y el mismo estilo de tarjeta que el checkout */
 
-/* TODO (P4) estilos-globales: revisar estos valores cuando haya variables.css */
-
-/* Valores de la ficha: si se acuerdan variables globales, solo hay que cambiar estas líneas */
+/* Valores propios que no están en variables.css (los mismos que usa el checkout) */
 .book-detail {
-    --book-detail-primary: var(--color-primary, #8b4a2b);
-    --book-detail-text: var(--color-text, #2b2621);
-    --book-detail-muted: var(--color-text-muted, #6b625a);
-    --book-detail-font-heading: var(--font-heading, Georgia, serif);
-    --book-detail-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
-    --book-detail-radius: var(--radius, 8px);
+    --book-detail-card: #fffdf9;
+    --book-detail-radius: 16px;
+    --book-detail-shadow: 0 6px 20px rgba(43, 38, 33, 0.06);
 }
 
-/* Estructura: portada a la izquierda, datos a la derecha */
+/* Móvil: portada arriba y datos debajo, dentro de una tarjeta */
 .book-detail {
     display: grid;
-    grid-template-columns: minmax(180px, 300px) 1fr;
-    gap: var(--space-5, 24px);
-    align-items: start;
-    color: var(--book-detail-text);
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--book-detail-radius);
+    background-color: var(--book-detail-card);
+    box-shadow: var(--book-detail-shadow);
+    color: var(--color-text);
 }
 
 .book-detail__cover {
+    display: block;
     width: 100%;
-    border-radius: var(--book-detail-radius);
-    box-shadow: var(--book-detail-shadow);
+    max-width: 260px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 24px rgba(43, 38, 33, 0.18);
 }
 
 .book-detail__info {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3, 12px);
+    gap: var(--space-3);
 }
 
 .book-detail__title {
     margin: 0;
-    font-family: var(--book-detail-font-heading);
-    color: var(--book-detail-primary);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.1;
 }
 
 .book-detail__author {
     margin: 0;
-    color: var(--book-detail-muted);
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
     font-style: italic;
 }
 
 .book-detail__price {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: bold;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
 }
 
 .book-detail__synopsis {
-    margin: 0;
+    margin: var(--space-2) 0 0;
     line-height: 1.6;
 }
 
-/* Ficha técnica en dos columnas: nombre del dato y valor */
+/* Ficha técnica: separada con línea discontinua, como los totales del checkout */
 .book-detail__data {
     display: grid;
     grid-template-columns: max-content 1fr;
-    gap: var(--space-2, 8px) var(--space-4, 16px);
-    margin: 0;
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--color-border);
 }
 
 .book-detail__data dt {
-    font-weight: bold;
+    color: var(--color-text-muted);
+    font-weight: 600;
 }
 
 .book-detail__data dd {
     margin: 0;
 }
 
-/* En pantallas estrechas, portada arriba y datos debajo */
-@media (max-width: 768px) {
+/* Escritorio: portada a la izquierda y datos a la derecha
+   (mismo punto de corte que el checkout) */
+@media (width >= 860px) {
     .book-detail {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(220px, 300px) 1fr;
+        gap: 40px;
+        padding: 40px;
+        align-items: start;
     }
 
     .book-detail__cover {
-        max-width: 240px;
-        margin: 0 auto;
+        max-width: none;
+        margin: 0;
     }
 }
