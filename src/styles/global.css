@@ -1,1 +1,38 @@
 /* Responsable: P5 */
+/* Estilos base comunes a toda la aplicación (usan las variables de variables.css) */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}

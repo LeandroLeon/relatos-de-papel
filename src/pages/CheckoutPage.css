@@ -1,0 +1,306 @@
+/* Responsable: P5 */
+
+/* Estilos del checkout basados en la landing (colores tierra, títulos serif, botones redondeados) */
+
+/* Variables propias + móvil: cabecera, resumen y formulario uno debajo de otro */
+.checkout {
+    --checkout-primary: var(--color-primary, #8b4a2b);
+    --checkout-primary-light: #a65a34;
+    --checkout-bg: var(--color-bg, #fbf7f0);
+    --checkout-card: #fffdf9;
+    --checkout-text: var(--color-text, #2b2621);
+    --checkout-muted: var(--color-text-muted, #6b625a);
+    --checkout-border: var(--color-border, #e3dccf);
+    --checkout-error: #b3261e;
+    --checkout-success: #2f7a4b;
+    --checkout-font-heading: var(--font-heading, Georgia, serif);
+    --checkout-radius: 16px;
+    --checkout-shadow: 0 6px 20px rgba(43, 38, 33, 0.06);
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "summary"
+        "form";
+    gap: var(--space-5, 24px);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--space-6, 32px) var(--space-4, 16px) 64px;
+    color: var(--checkout-text);
+}
+
+/* ---------- Cabecera ---------- */
+.checkout__header {
+    grid-area: header;
+    text-align: center;
+}
+
+.checkout__title {
+    margin: 0;
+    font-family: var(--checkout-font-heading);
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+}
+
+.checkout__subtitle {
+    margin: var(--space-2, 8px) 0 0;
+    color: var(--checkout-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.checkout__section-title {
+    margin: 0 0 var(--space-4, 16px);
+    font-family: var(--checkout-font-heading);
+    font-size: 1.35rem;
+}
+
+/* ---------- Tarjetas (resumen y formulario) ---------- */
+.checkout__summary,
+.checkout__form {
+    padding: 24px;
+    border: 1px solid var(--checkout-border);
+    border-radius: var(--checkout-radius);
+    background-color: var(--checkout-card);
+    box-shadow: var(--checkout-shadow);
+}
+
+.checkout__summary {
+    grid-area: summary;
+}
+
+.checkout__form {
+    grid-area: form;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4, 16px);
+}
+
+.checkout__form .checkout__section-title {
+    margin-bottom: 0;
+}
+
+/* ---------- Resumen del pedido ---------- */
+.checkout__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.checkout__list .cart-item:last-child {
+    border-bottom: none;
+}
+
+.checkout__totals {
+    margin: var(--space-3, 12px) 0 0;
+    padding-top: var(--space-3, 12px);
+    border-top: 1px dashed var(--checkout-border);
+}
+
+.checkout__totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    color: var(--checkout-muted);
+}
+
+.checkout__totals-row dt,
+.checkout__totals-row dd {
+    margin: 0;
+}
+
+.checkout__totals-row--total {
+    margin-top: var(--space-2, 8px);
+    padding-top: var(--space-3, 12px);
+    border-top: 1px solid var(--checkout-border);
+    color: var(--checkout-text);
+    font-family: var(--checkout-font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.checkout__free {
+    color: var(--checkout-success);
+    font-weight: 600;
+}
+
+.checkout__back {
+    display: inline-block;
+    margin-top: var(--space-4, 16px);
+    color: var(--checkout-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.checkout__back::before {
+    content: '← ';
+}
+
+.checkout__back:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Campos del formulario ---------- */
+.checkout__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.checkout__label {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.checkout__field input,
+.checkout__field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1.5px solid var(--checkout-border);
+    border-radius: 10px;
+    background-color: var(--checkout-bg);
+    color: var(--checkout-text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.checkout__field textarea {
+    resize: vertical;
+    min-height: 84px;
+}
+
+.checkout__field input::placeholder,
+.checkout__field textarea::placeholder {
+    color: #a59c92;
+}
+
+.checkout__field input:hover,
+.checkout__field textarea:hover {
+    border-color: #cdbfa9;
+}
+
+.checkout__field input:focus,
+.checkout__field textarea:focus {
+    outline: none;
+    border-color: var(--checkout-primary);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(139, 74, 43, 0.15);
+}
+
+.checkout__field input[aria-invalid="true"] {
+    border-color: var(--checkout-error);
+    background-color: #fdf3f2;
+}
+
+.checkout__field input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.15);
+}
+
+.checkout__error {
+    color: var(--checkout-error);
+    font-size: 0.875rem;
+}
+
+.checkout__error::before {
+    content: '⚠ ';
+}
+
+/* ---------- Botones (mismo estilo que el botón principal de la landing) ---------- */
+.checkout__submit,
+.checkout__link-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--checkout-primary-light), var(--checkout-primary));
+    color: var(--checkout-bg);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(139, 74, 43, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.checkout__submit {
+    width: 100%;
+    margin-top: var(--space-2, 8px);
+}
+
+.checkout__submit::after,
+.checkout__link-button::after {
+    content: '→';
+    transition: transform 0.2s;
+}
+
+.checkout__submit:hover,
+.checkout__link-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(139, 74, 43, 0.45);
+}
+
+.checkout__submit:hover::after,
+.checkout__link-button:hover::after {
+    transform: translateX(4px);
+}
+
+.checkout__submit:active,
+.checkout__link-button:active {
+    transform: translateY(0);
+}
+
+.checkout__submit:focus-visible,
+.checkout__link-button:focus-visible,
+.checkout__back:focus-visible {
+    outline: 3px solid var(--checkout-primary);
+    outline-offset: 3px;
+}
+
+/* ---------- Carrito vacío (centrado como la landing) ---------- */
+.checkout--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4, 16px);
+    min-height: 60vh;
+    text-align: center;
+}
+
+.checkout--empty .checkout__subtitle {
+    margin: 0;
+}
+
+/* Escritorio: formulario a la izquierda y resumen fijo a la derecha.
+   Va al final para que sobrescriba a las reglas base sin depender de la especificidad */
+@media (width >= 860px) {
+    .checkout {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        grid-template-areas:
+            "header header"
+            "form summary";
+        align-items: start;
+        gap: 32px;
+    }
+
+    .checkout__summary {
+        position: sticky;
+        top: var(--space-4, 16px);
+    }
+}
+
+/* Respeta a quien prefiere menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .checkout *,
+    .checkout *::after {
+        transition: none !important;
+    }
+}
