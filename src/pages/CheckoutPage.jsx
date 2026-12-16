@@ -1,9 +1,9 @@
 // pages/CheckoutPage.jsx
 import {Link, useNavigate} from 'react-router-dom'
-import {useContext, useState} from "react";
+import {useState} from "react";
 import CartItem from "../components/cart/CartItem.jsx";
-import {CartContext} from "../context/CartContext.jsx";
-import {AuthContext} from "../context/AuthContext.jsx";
+import {useCart} from "../hooks/useCart.js";
+import {useAuth} from "../hooks/useAuth.js";
 import {useDocumentTitle} from "../hooks/useDocumentTitle.js";
 import './CheckoutPage.css'
 
@@ -18,10 +18,10 @@ function validate(form) {
 
 export default function CheckoutPage() {
     useDocumentTitle('Checkout')
-    const { items, totalItems, totalPrice, clearCart } = useContext(CartContext)
+    const { items, totalItems, totalPrice, clearCart } = useCart()
     const [errors, setErrors] = useState({})
     const navigate = useNavigate()
-    const {user, addOrder} = useContext(AuthContext)
+    const { user, addOrder } = useAuth()
 
     const initialForm = {
         name: user.name ? user.name : '',
