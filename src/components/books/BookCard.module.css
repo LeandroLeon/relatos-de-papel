@@ -1,0 +1,90 @@
+/* Responsable: P3 */
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  height: 100%;
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--color-border, #e3dccf);
+  border-radius: var(--radius, 8px);
+  background-color: #fff;
+  box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.08));
+  color: var(--color-text, #2b2621);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(139, 74, 43, 0.25);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--color-primary, #8b4a2b);
+  outline-offset: 3px;
+}
+
+/* Proporción fija: la tarjeta no salta al cargar la portada */
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  margin-bottom: var(--space-2, 8px);
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-bg, #fbf7f0);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fallback {
+  padding: var(--space-3, 12px);
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--color-text-muted, #6b625a);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.card:hover .title {
+  color: var(--color-primary, #8b4a2b);
+}
+
+.author {
+  margin: 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-text-muted, #6b625a);
+}
+
+/* El precio queda abajo aunque el título ocupe varias líneas */
+.price {
+  margin: 0;
+  margin-top: auto;
+  padding-top: var(--space-2, 8px);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

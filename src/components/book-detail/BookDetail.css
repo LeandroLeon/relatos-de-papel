@@ -1,0 +1,99 @@
+/* Responsable: P4 */
+/* Usa las variables globales (styles/variables.css) y el mismo estilo de tarjeta que el checkout */
+
+/* Valores propios que no están en variables.css (los mismos que usa el checkout) */
+.book-detail {
+    --book-detail-card: #fffdf9;
+    --book-detail-radius: 16px;
+    --book-detail-shadow: 0 6px 20px rgba(43, 38, 33, 0.06);
+}
+
+/* Móvil: portada arriba y datos debajo, dentro de una tarjeta */
+.book-detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--book-detail-radius);
+    background-color: var(--book-detail-card);
+    box-shadow: var(--book-detail-shadow);
+    color: var(--color-text);
+}
+
+.book-detail__cover {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 24px rgba(43, 38, 33, 0.18);
+}
+
+.book-detail__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.book-detail__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.book-detail__author {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+.book-detail__price {
+    margin: 0;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.book-detail__synopsis {
+    margin: var(--space-2) 0 0;
+    line-height: 1.6;
+}
+
+/* Ficha técnica: separada con línea discontinua, como los totales del checkout */
+.book-detail__data {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--color-border);
+}
+
+.book-detail__data dt {
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.book-detail__data dd {
+    margin: 0;
+}
+
+/* Escritorio: portada a la izquierda y datos a la derecha
+   (mismo punto de corte que el checkout) */
+@media (width >= 860px) {
+    .book-detail {
+        grid-template-columns: minmax(220px, 300px) 1fr;
+        gap: 40px;
+        padding: 40px;
+        align-items: start;
+    }
+
+    .book-detail__cover {
+        max-width: none;
+        margin: 0;
+    }
+}

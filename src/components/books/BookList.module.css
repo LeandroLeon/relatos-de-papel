@@ -1,0 +1,19 @@
+/* Responsable: P3 */
+
+/* Tantas columnas como quepan: no hacen falta media queries */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-5, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* En móvil, dos columnas */
+@media (max-width: 480px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3, 12px);
+  }
+}

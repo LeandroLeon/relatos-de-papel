@@ -1,0 +1,98 @@
+/* Responsable: P4 */
+/* Usa las variables globales (styles/variables.css).
+   Este componente se usa en el panel del carrito y en el resumen del checkout */
+
+/* Portada pequeña, datos en medio y subtotal a la derecha; líneas separadas por un borde */
+.cart-item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item__cover {
+    width: 56px;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(43, 38, 33, 0.15);
+}
+
+.cart-item__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.cart-item__title {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cart-item__price {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.cart-item__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+}
+
+/* Botones − y + redondos; se rellenan de color al pasar el ratón */
+.cart-item__button {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--color-primary);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cart-item__button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+}
+
+.cart-item__quantity {
+    min-width: 1.5em;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* "Eliminar": enlace discreto que se pone rojo (mismo rojo que los errores del checkout) */
+.cart-item__remove {
+    margin-left: var(--space-2);
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cart-item__remove:hover {
+    color: #b3261e;
+}
+
+.cart-item__button:focus-visible,
+.cart-item__remove:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.cart-item__subtotal {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
