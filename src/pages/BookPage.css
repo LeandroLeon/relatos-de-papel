@@ -1,13 +1,30 @@
 /* Responsable: P4 */
-/* TODO (P4) estilos-globales: revisar estos valores cuando haya variables.css */
+/* Usa las variables globales (styles/variables.css) y el mismo estilo de tarjeta que el checkout */
 
 .book-page {
-    max-width: 1000px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: var(--space-5, 24px) var(--space-4, 16px);
+    padding: var(--space-6) var(--space-4) 64px;
 }
 
+/* "Cargando libro…" y "Libro no encontrado" */
 .book-page__message {
-    padding: var(--space-6, 32px) var(--space-4, 16px);
+    max-width: 480px;
+    margin: var(--space-6) auto;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background-color: #fffdf9;
+    box-shadow: 0 6px 20px rgba(43, 38, 33, 0.06);
+    color: var(--color-text-muted);
     text-align: center;
+}
+
+.book-page__message a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.book-page__message a:hover {
+    text-decoration: underline;
 }
