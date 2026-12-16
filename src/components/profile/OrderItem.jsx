@@ -1,29 +1,37 @@
 // Responsable: P2
 import { Link } from 'react-router-dom'
 import { formatDate, formatPrice } from './formatters.js'
-import './OrderItem.css'
+import styles from './OrderItem.module.css'
 
 // Un pedido: cabecera (número, fecha y estado), libros comprados y total
 export default function OrderItem({ order }) {
   return (
-    <li className="order-item">
-      <div className="order-item__header">
-        <strong>Pedido {order.id}</strong>
-        <span>{formatDate(order.date)}</span>
-        <span>{order.status}</span>
+    <li className={styles.item}>
+      <div className={styles.header}>
+        <strong className={styles.number}>Pedido {order.id}</strong>
+        <span className={styles.date}>{formatDate(order.date)}</span>
+        {/* data-status permite dar un color distinto a cada estado desde el CSS */}
+        <span className={styles.status} data-status={order.status}>
+          {order.status}
+        </span>
       </div>
 
-      <ul className="order-item__books">
+      <ul className={styles.books}>
         {order.items.map((item) => (
-          <li key={item.bookId}>
-            {item.quantity} × <Link to={`/libros/${item.bookId}`}>{item.title}</Link> ·{' '}
-            {formatPrice(item.price * item.quantity)}
+          <li key={item.bookId} className={styles.book}>
+            <span>
+              <span className={styles.quantity}>{item.quantity} ×</span>{' '}
+              <Link to={`/libros/${item.bookId}`} className={styles.bookLink}>
+                {item.title}
+              </Link>
+            </span>
+            <span className={styles.price}>{formatPrice(item.price * item.quantity)}</span>
           </li>
         ))}
       </ul>
 
-      <p className="order-item__total">
-        Total: <strong>{formatPrice(order.total)}</strong>
+      <p className={styles.total}>
+        Total <strong>{formatPrice(order.total)}</strong>
       </p>
     </li>
   )

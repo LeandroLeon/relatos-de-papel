@@ -1,0 +1,116 @@
+/* Responsable: P2 · Campos como los del checkout y botón como el principal de la landing */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border, #e3dccf);
+  border-radius: 10px;
+  background-color: var(--color-bg, #fbf7f0);
+  color: var(--color-text, #2b2621);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.input:hover {
+  border-color: #cdbfa9;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary, #8b4a2b);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(139, 74, 43, 0.15);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Campo marcado como erróneo tras un intento fallido */
+.input[aria-invalid='true'] {
+  border-color: #b3261e;
+  background-color: #fdf3f2;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-left: 3px solid #b3261e;
+  border-radius: 6px;
+  background-color: #fdf3f2;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.error::before {
+  content: '⚠ ';
+}
+
+/* Botón principal: degradado, sombra y flecha que avanza, igual que en la landing */
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: var(--space-2, 8px);
+  padding: 14px 32px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a65a34, var(--color-primary, #8b4a2b));
+  color: var(--color-bg, #fbf7f0);
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(139, 74, 43, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.submit::after {
+  content: '→';
+  transition: transform 0.2s;
+}
+
+.submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(139, 74, 43, 0.45);
+}
+
+.submit:hover:not(:disabled)::after {
+  transform: translateX(4px);
+}
+
+.submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit:focus-visible {
+  outline: 3px solid var(--color-primary, #8b4a2b);
+  outline-offset: 3px;
+}
+
+/* Mientras se comprueba el login: atenuado y sin flecha */
+.submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.submit:disabled::after {
+  content: none;
+}

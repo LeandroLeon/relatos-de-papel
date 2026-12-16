@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
-import './LoginForm.css'
+import styles from './LoginForm.module.css'
 
 // Formato básico de email: texto@texto.texto
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -50,34 +50,48 @@ export default function LoginForm() {
   }
 
   return (
-    <form className="login-form" onSubmit={handleSubmit} noValidate>
-      <label htmlFor="login-email">Email</label>
-      <input
-        id="login-email"
-        type="email"
-        autoComplete="email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        disabled={loading}
-      />
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <div className={styles.field}>
+        <label htmlFor="login-email" className={styles.label}>
+          Email
+        </label>
+        <input
+          id="login-email"
+          type="email"
+          autoComplete="email"
+          className={styles.input}
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          disabled={loading}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? 'login-error' : undefined}
+        />
+      </div>
 
-      <label htmlFor="login-password">Contraseña</label>
-      <input
-        id="login-password"
-        type="password"
-        autoComplete="current-password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-        disabled={loading}
-      />
+      <div className={styles.field}>
+        <label htmlFor="login-password" className={styles.label}>
+          Contraseña
+        </label>
+        <input
+          id="login-password"
+          type="password"
+          autoComplete="current-password"
+          className={styles.input}
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          disabled={loading}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? 'login-error' : undefined}
+        />
+      </div>
 
       {error && (
-        <p className="login-form__error" role="alert">
+        <p id="login-error" className={styles.error} role="alert">
           {error}
         </p>
       )}
 
-      <button type="submit" className="btn btn-primary" disabled={loading}>
+      <button type="submit" className={styles.submit} disabled={loading}>
         {loading ? 'Entrando…' : 'Entrar'}
       </button>
     </form>

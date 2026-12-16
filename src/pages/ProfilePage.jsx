@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import ProfileCard from '../components/profile/ProfileCard.jsx'
 import OrderList from '../components/profile/OrderList.jsx'
-import './ProfilePage.css'
+import styles from './ProfilePage.module.css'
 
 // El enunciado pide mostrar los últimos cinco pedidos
 const MAX_ORDERS = 5
@@ -31,12 +31,12 @@ export default function ProfilePage() {
   }
 
   return (
-    <section className="profile-page">
-      <h1>Mi perfil</h1>
+    <section className={styles.page}>
+      <h1 className={styles.title}>Mi perfil</h1>
 
       <ProfileCard user={user} onLogout={handleLogout} />
 
-      <h2>Últimos pedidos</h2>
+      <h2 className={styles.sectionTitle}>Últimos pedidos</h2>
       <OrderList orders={latestOrders} />
     </section>
   )

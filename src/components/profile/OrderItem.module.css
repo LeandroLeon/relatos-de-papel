@@ -1,0 +1,105 @@
+/* Responsable: P2 */
+.item {
+  padding: var(--space-4, 16px);
+  background-color: #fffdf9;
+  border: 1px solid var(--color-border, #e3dccf);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(43, 38, 33, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Se eleva un poco al pasar por encima, como los botones de la landing */
+.item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43, 38, 33, 0.08);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1, 4px) var(--space-3, 12px);
+  padding-bottom: var(--space-3, 12px);
+  border-bottom: 1px dashed var(--color-border, #e3dccf);
+}
+
+.number {
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.05rem;
+}
+
+.date {
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #6b625a);
+}
+
+/* Etiqueta de estado; el color cambia según el valor de data-status */
+.status {
+  margin-left: auto;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background-color: rgba(139, 74, 43, 0.1);
+  color: var(--color-primary, #8b4a2b);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status[data-status='Entregado'] {
+  background-color: rgba(47, 122, 75, 0.12);
+  color: #2f7a4b;
+}
+
+.status[data-status='Procesando'] {
+  background-color: rgba(217, 130, 43, 0.15);
+  color: #a35f17;
+}
+
+.books {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  margin: var(--space-3, 12px) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada libro: cantidad y título a la izquierda, importe a la derecha */
+.book {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+}
+
+.quantity {
+  color: var(--color-text-muted, #6b625a);
+}
+
+.bookLink {
+  color: var(--color-text, #2b2621);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.bookLink:hover {
+  color: var(--color-primary, #8b4a2b);
+  text-decoration: underline;
+}
+
+.price {
+  white-space: nowrap;
+  color: var(--color-text-muted, #6b625a);
+}
+
+.total {
+  margin: 0;
+  padding-top: var(--space-3, 12px);
+  border-top: 1px solid var(--color-border, #e3dccf);
+  text-align: right;
+}
+
+.total strong {
+  margin-left: var(--space-2, 8px);
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.2rem;
+  color: var(--color-primary, #8b4a2b);
+}
