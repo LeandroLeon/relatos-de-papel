@@ -48,7 +48,7 @@ También se probó en la app: login con dos usuarios distintos y perfil con el a
 **Prompt** (en Claude Code, con acceso al repositorio y con login y perfil ya funcionando con CSS mínimo):
 
 ```text
-Vale, ahora lo que tenemos que hacer es poner el css, fíjate en el css que hay en el landing y en el footer.
+Creame los css de la aplicación de las vistas de login y de perfil. Fíjate en el css que hay en el landing y en el footer.
 ```
 
 **Qué hizo la IA:**
