@@ -27,6 +27,15 @@ function writeStorage(key, value) {
   }
 }
 
+// El modelo de pedido usa bookId en cada libro. El checkout los manda con id,
+// así que aquí se adaptan para que el perfil reciba siempre el mismo formato.
+function normalizeOrder(order) {
+  return {
+    ...order,
+    items: (order.items ?? []).map(({ id, bookId, ...item }) => ({ bookId: bookId ?? id, ...item })),
+  }
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext(null)
 
@@ -65,13 +74,13 @@ export function AuthProvider({ children }) {
   function addOrder(order) {
     if (!user) return null
 
-    const fullOrder = {
+    const fullOrder = normalizeOrder({
       id: `o${Date.now()}`,
       date: new Date().toISOString(),
       status: 'Procesando',
       ...order,
       userId: user.id,
-    }
+    })
 
     setNewOrders((current) => [fullOrder, ...current])
     return fullOrder

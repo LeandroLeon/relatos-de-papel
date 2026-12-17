@@ -1,0 +1,100 @@
+/* Responsable: P2 · Tarjeta con el borde superior de la marca, como el footer */
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5, 24px);
+  padding: var(--space-5, 24px);
+  background-color: #fffdf9;
+  border: 1px solid var(--color-border, #e3dccf);
+  border-top: 3px solid var(--color-primary, #8b4a2b);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(43, 38, 33, 0.06);
+}
+
+/* Avatar redondo con un aro del color de la marca */
+.avatar {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border: 3px solid var(--color-bg, #fbf7f0);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--color-primary, #8b4a2b);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  margin: 0 0 var(--space-3, 12px);
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* Datos en dos columnas: etiqueta | valor */
+.data {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2, 8px) var(--space-4, 16px);
+  margin: 0 0 var(--space-4, 16px);
+}
+
+.data dt {
+  align-self: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #6b625a);
+}
+
+.data dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Botón secundario: contorno que se rellena, como en la landing */
+.logout {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  border: 2px solid var(--color-primary, #8b4a2b);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-primary, #8b4a2b);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.logout:hover {
+  background-color: rgba(139, 74, 43, 0.1);
+  transform: translateY(-2px);
+}
+
+.logout:active {
+  transform: translateY(0);
+}
+
+.logout:focus-visible {
+  outline: 3px solid var(--color-primary, #8b4a2b);
+  outline-offset: 3px;
+}
+
+/* Móvil: todo en una columna y centrado */
+@media (max-width: 560px) {
+  .card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .data {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .data dd {
+    margin-bottom: var(--space-2, 8px);
+  }
+}

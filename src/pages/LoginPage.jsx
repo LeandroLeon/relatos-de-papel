@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import LoginForm from '../components/auth/LoginForm.jsx'
-import './LoginPage.css'
+import styles from './LoginPage.module.css'
 
 export default function LoginPage() {
   useDocumentTitle('Iniciar sesión')
@@ -15,15 +15,18 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="login-page">
-      <h1>Iniciar sesión</h1>
+    <section className={styles.page}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Iniciar sesión</h1>
+        <p className={styles.subtitle}>Entra para ver tu perfil y tus pedidos.</p>
 
-      <LoginForm />
+        <LoginForm />
 
-      {/* Usuario de prueba visible para el grupo y el profesor */}
-      <p className="login-page__hint">
-        Usuario de prueba: <strong>lector@relatos.com</strong> / <strong>1234</strong>
-      </p>
+        {/* Usuario de prueba visible para el grupo y el profesor */}
+        <p className={styles.hint}>
+          Usuario de prueba: <strong>lector@relatos.com</strong> / <strong>1234</strong>
+        </p>
+      </div>
     </section>
   )
 }
