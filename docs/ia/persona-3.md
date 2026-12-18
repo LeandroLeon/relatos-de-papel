@@ -19,8 +19,6 @@ esta es mi tarea, mi nombre es Javier Ruiz y quiero que me hagas un esquema de l
 
 **Resultado:** correcto. Orden de trabajo, límites de la parte y lista de comprobación. También detectó que la rama de trabajo salía de `feature/p1-base` en lugar de `main`.
 
-**Captura:** pendiente.
-
 ### P3-02 · Catálogo de libros (`src/data/books.js`)
 
 **Prompt** (el modelo de datos está en el PDF adjunto):
@@ -36,8 +34,6 @@ quiero que me generes un mock de los libros que comentan en el pdf
 - Se comprobó que las 50 portadas cargan y que no hay ids ni ISBN repetidos.
 - Durante la generación se descartaron ediciones que no servían: una portada de otro libro en *Bodas de sangre*, *Drácula* en cómic y *Fahrenheit 451* en catalán.
 
-**Captura:** pendiente.
-
 ### P3-03 · Estilos del catálogo
 
 **Prompt:**
@@ -51,8 +47,6 @@ quiero que en funcion de los estilos del proyecto, añadas el css necesario para
 - Usa las variables acordadas, con los mismos valores de reserva que la landing y el carrito.
 - Se probó en Chrome, en escritorio y en móvil: carga, listado, búsqueda sin resultados y clic en un libro.
 
-**Captura:** pendiente.
-
 ### P3-04 · Revisión de lo pendiente
 
 **Prompt:**
@@ -62,5 +56,3 @@ quiero que analices el documento y mi código y analices si queda algo pendiente
 ```
 
 **Resultado:** correcto. Confirmó que se cumplen los requisitos de código y propuso reducir el retardo simulado de `booksService.js`, que pasó de 2 segundos a 1.
-
-**Captura:** pendiente.
