@@ -13,7 +13,6 @@ export default function AddToCartButton({ book }) {
   return (
       <button
           type="button"
-          // TODO (P4) estilos-globales: "btn btn-primary" recogerá los botones comunes si se definen
           className="btn btn-primary add-to-cart-button"
           onClick={() => addToCart(book)}
           disabled={soldOut}

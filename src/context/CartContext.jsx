@@ -6,12 +6,11 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js'
 export const CartContext = createContext(null)
 
 export function CartProvider({ children }) {
-  // Memoria del carrito: empieza como una lista vacía.
-  // items = la lista actual; setItems = la única forma de cambiarla.
+
 
   // Memoria del carrito, guardada en el navegador para que sobreviva a una recarga
   const [items, setItems] = useLocalStorage('relatos-de-papel-carrito', [])
-  // ¿Está abierto el panel del carrito? Empieza cerrado.
+  // ¿Está abierto el panel del carrito? Empieza cerrado
   const [isOpen, setIsOpen] = useState(false)
 
   function addToCart(book) {
@@ -66,7 +65,6 @@ export function CartProvider({ children }) {
     setIsOpen((currentlyOpen) => !currentlyOpen)
   }
 
-  // De momento, el resto sigue siendo provisional (pasos siguientes)
   // Número total de libros (sumando cantidades): 2 del libro 1 + 1 del libro 2 = 3
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
 
